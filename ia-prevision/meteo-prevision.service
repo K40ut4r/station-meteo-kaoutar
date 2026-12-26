@@ -1,0 +1,21 @@
+# Service systemd : prevision Edge AI (Raspberry Pi 5)
+# (installe automatiquement par serveur/installer_services.sh du depot d'Aya)
+# Installation a la main (remplacer "pi" par votre nom d'utilisateur si besoin) :
+#   sudo cp meteo-prevision.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now meteo-prevision
+#   journalctl -u meteo-prevision -f
+[Unit]
+Description=Station meteo : prevision temperature et pression (Edge AI)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/meteo/station-meteo-kaoutar/ia-prevision
+ExecStart=/usr/bin/python3 -u prevision_edge.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

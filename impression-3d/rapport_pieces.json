@@ -1,0 +1,176 @@
+{
+  "parametres": {
+    "R_EXT": 60.0,
+    "R_INT": 32.0,
+    "EP_BORD": 2.0,
+    "EP_CENTRE": 8.0,
+    "PAS": 16.0,
+    "N_LAMELLES": 6,
+    "R_TIGE": 46.0,
+    "D_TIGE": 4.4,
+    "D_ENTRETOISE": 10.0,
+    "R_CHAPEAU": 65.0,
+    "EP_CHAPEAU_BORD": 3.0,
+    "PENTE_CHAPEAU": 10.0,
+    "D_LDR": 5.2,
+    "EP_BASE": 5.0,
+    "L_PATTE": 65.0,
+    "LARG_PATTE": 30.0,
+    "L_BRAS": 200.0,
+    "LARG_SEMELLE": 30.0,
+    "EP_SEMELLE": 5.0,
+    "EP_AME": 6.0,
+    "H_AME": 20.0,
+    "D_M5": 5.3,
+    "MAT_L": 76.0,
+    "MAT_P": 40.0,
+    "MAT_H": 180.0,
+    "V_PROF": 22.0,
+    "TUNNEL_H": 14.0,
+    "TUNNEL_P": 5.0,
+    "Y_VIS": 29.0,
+    "ECROU_M5": 4.85,
+    "BOITE_INT_L": 100.0,
+    "BOITE_INT_H": 120.0,
+    "BOITE_INT_P": 40.0,
+    "PAROI": 2.5,
+    "FOND": 3.5,
+    "PCB_L": 60.0,
+    "PCB_H": 80.0,
+    "PCB_ENTRAXE_L": 53.0,
+    "PCB_ENTRAXE_H": 73.0,
+    "H_ENTRETOISE_PCB": 10.0,
+    "D_PRESSE_ETOUPE": 12.5,
+    "PLUIE_INCLIN": 30.0,
+    "PLUIE_L": 54.0,
+    "PLUIE_LARG": 40.0
+  },
+  "pieces": {
+    "01_chapeau_LDR": {
+      "quantite": 1,
+      "encombrement_mm": [
+        130.0,
+        130.0,
+        13.7
+      ],
+      "volume_cm3": 89.7,
+      "corps": 1,
+      "triangles": 1646,
+      "etat": "No error",
+      "genre": 4
+    },
+    "02_lamelle_x6": {
+      "quantite": 6,
+      "encombrement_mm": [
+        120.0,
+        120.0,
+        16.0
+      ],
+      "volume_cm3": 39.9,
+      "corps": 1,
+      "triangles": 1948,
+      "etat": "No error",
+      "genre": 4
+    },
+    "03_base_abri": {
+      "quantite": 1,
+      "encombrement_mm": [
+        160.0,
+        120.0,
+        16.0
+      ],
+      "volume_cm3": 55.0,
+      "corps": 1,
+      "triangles": 2534,
+      "etat": "No error",
+      "genre": 9
+    },
+    "04_support_capteurs": {
+      "quantite": 1,
+      "encombrement_mm": [
+        34.0,
+        14.0,
+        74.0
+      ],
+      "volume_cm3": 11.6,
+      "corps": 1,
+      "triangles": 540,
+      "etat": "No error",
+      "genre": 6
+    },
+    "05_bras_200mm": {
+      "quantite": 1,
+      "encombrement_mm": [
+        200.0,
+        76.0,
+        55.0
+      ],
+      "volume_cm3": 79.8,
+      "corps": 1,
+      "triangles": 1224,
+      "etat": "No error",
+      "genre": 12
+    },
+    "06_support_mat": {
+      "quantite": 1,
+      "encombrement_mm": [
+        180.0,
+        76.0,
+        40.0
+      ],
+      "volume_cm3": 440.9,
+      "corps": 1,
+      "triangles": 1316,
+      "etat": "No error",
+      "genre": 10
+    },
+    "07_support_pluie": {
+      "quantite": 1,
+      "encombrement_mm": [
+        90.0,
+        62.6,
+        48.5
+      ],
+      "volume_cm3": 99.0,
+      "corps": 1,
+      "triangles": 768,
+      "etat": "No error",
+      "genre": 4
+    },
+    "08_boitier": {
+      "quantite": 1,
+      "encombrement_mm": [
+        125.0,
+        105.0,
+        43.5
+      ],
+      "volume_cm3": 101.3,
+      "corps": 1,
+      "triangles": 2366,
+      "etat": "No error",
+      "genre": 7
+    },
+    "09_couvercle": {
+      "quantite": 1,
+      "encombrement_mm": [
+        125.0,
+        105.0,
+        9.0
+      ],
+      "volume_cm3": 42.7,
+      "corps": 1,
+      "triangles": 1084,
+      "etat": "No error",
+      "genre": 12
+    },
+    "_assemblage": {
+      "encombrement_mm": [
+        391,
+        130,
+        500
+      ],
+      "hauteur_abri_mm": 126.5,
+      "interferences_mm3": {}
+    }
+  }
+}
