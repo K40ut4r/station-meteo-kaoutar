@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 790" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <rect width="1100" height="790" fill="#fff"/>
+  <text x="550" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Câblage : boîtier ↔ abri ↔ plaque de pluie (un seul câble Ethernet de 8 fils)</text>
+  <text x="550" y="52" text-anchor="middle" fill="#555" font-size="13">Brochage : CONTRAT_INTERFACE.md §5 · connecteurs du PCB : pcb/SCHEMA.md (dépôt d'Aya)</text>
+
+  <!-- BOITIER -->
+  <rect x="25" y="75" width="420" height="560" rx="10" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>
+  <text x="40" y="98" font-size="14" font-weight="bold" fill="#0369a1">BOÎTIER ÉTANCHE (pièce 08), sous le bras</text>
+
+  <!-- PCB -->
+  <rect x="45" y="115" width="300" height="330" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+  <text x="60" y="137" font-weight="bold" fill="#166534">PCB 60 × 80 (ou plaque à pastilles)</text>
+  <rect x="70" y="150" width="150" height="250" rx="4" fill="#1f2937"/>
+  <text x="145" y="175" text-anchor="middle" fill="#fff" font-weight="bold">ESP32 DevKit V1</text>
+  <g fill="#e5e7eb" font-size="11">
+    <text x="80" y="200">GPIO 4  → DHT DATA</text>
+    <text x="80" y="218">GPIO 21 → SDA</text>
+    <text x="80" y="236">GPIO 22 → SCL</text>
+    <text x="80" y="254">GPIO 34 → LDR</text>
+    <text x="80" y="272">GPIO 35 → pluie AO</text>
+    <text x="80" y="290">GPIO 27 → pluie DO</text>
+    <text x="80" y="308">GPIO 32 → VCC pluie</text>
+    <text x="80" y="326">GPIO 33 → batterie/2</text>
+    <text x="80" y="344">GPIO 25 → buzzer</text>
+    <text x="80" y="362">GPIO 26 → LED 220 Ω</text>
+    <text x="80" y="388" fill="#fca5a5">USB : alim. ou PC</text>
+  </g>
+  <g font-size="10" fill="#14532d">
+    <text x="230" y="170">R1 10k pull-up DHT</text>
+    <text x="230" y="186">R2 10k pont LDR</text>
+    <text x="230" y="202">R3/R4 100k + C1</text>
+    <text x="230" y="218">R5 220 Ω, C2 10 µF</text>
+  </g>
+
+  <!-- Connecteurs -->
+  <g font-size="11">
+    <rect x="300" y="245" width="70" height="40" fill="#fff" stroke="#111"/>
+    <text x="335" y="261" text-anchor="middle" font-weight="bold">J2 BMP</text>
+    <text x="335" y="277" text-anchor="middle" font-size="9">3V3 GND SDA SCL</text>
+    <rect x="300" y="290" width="70" height="34" fill="#fff" stroke="#111"/>
+    <text x="335" y="305" text-anchor="middle" font-weight="bold">J3 DHT</text>
+    <text x="335" y="318" text-anchor="middle" font-size="9">3V3 DATA GND</text>
+    <rect x="300" y="329" width="70" height="34" fill="#fff" stroke="#111"/>
+    <text x="335" y="344" text-anchor="middle" font-weight="bold">J5 LDR</text>
+    <text x="335" y="357" text-anchor="middle" font-size="9">3V3  LDR</text>
+    <rect x="300" y="368" width="70" height="34" fill="#fff" stroke="#111"/>
+    <text x="335" y="383" text-anchor="middle" font-weight="bold">J4 pluie</text>
+    <text x="335" y="396" text-anchor="middle" font-size="9">VCC GND AO DO</text>
+    <rect x="230" y="410" width="60" height="30" fill="#fff" stroke="#111"/>
+    <text x="260" y="429" text-anchor="middle" font-weight="bold">J1 5 V</text>
+    <rect x="300" y="410" width="60" height="30" fill="#fff" stroke="#111"/>
+    <text x="330" y="429" text-anchor="middle" font-weight="bold">J6 VBAT</text>
+  </g>
+
+  <!-- LM393 -->
+  <rect x="45" y="480" width="150" height="62" rx="4" fill="#1e3a8a"/>
+  <text x="120" y="503" text-anchor="middle" fill="#fff" font-weight="bold">module LM393</text>
+  <text x="120" y="520" text-anchor="middle" fill="#bfdbfe" font-size="10">côté 4 broches → J4</text>
+  <text x="120" y="534" text-anchor="middle" fill="#bfdbfe" font-size="10">côté 2 broches → plaque</text>
+  <path d="M335,402 L335,465 L120,465 L120,480" fill="none" stroke="#111" stroke-width="2"/>
+  <text x="345" y="460" font-size="10">4 fils Dupont</text>
+
+  <!-- Batterie / alim -->
+  <rect x="230" y="566" width="125" height="52" rx="10" fill="#fef3c7" stroke="#b45309"/>
+  <text x="292" y="586" text-anchor="middle" font-weight="bold" fill="#78350f">Option batterie</text>
+  <text x="292" y="600" text-anchor="middle" font-size="10" fill="#78350f">18650 + TP4056</text>
+  <text x="292" y="612" text-anchor="middle" font-size="10" fill="#78350f">+ module 5 V → J1, J6</text>
+  <path d="M260,566 L260,440" fill="none" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M330,566 L330,440" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="40" y="630" font-size="11" fill="#b91c1c">USB 5 V dans l'ESP32 OU 5 V sur J1, jamais les deux</text>
+
+  <!-- CABLE ETHERNET -->
+  <g stroke-width="4" fill="none">
+    <path d="M370,252 L760,252" stroke="#fdba74"/>
+    <path d="M370,252 L760,252" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <path d="M370,264 L760,264" stroke="#f97316"/>
+    <path d="M370,274 L760,274" stroke="#86efac"/>
+    <path d="M370,274 L760,274" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <path d="M370,282 L760,282" stroke="#16a34a"/>
+    <path d="M370,305 L460,305 L460,292 L760,292" stroke="#93c5fd"/>
+    <path d="M370,305 L460,305 L460,292 L760,292" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <path d="M370,350 L470,350 L470,302 L760,302" stroke="#2563eb"/>
+    <path d="M150,542 L150,548 L560,548 L560,312 L620,312 L620,470" stroke="#d6b28a"/>
+    <path d="M175,542 L175,556 L572,556 L572,320 L632,320 L632,470" stroke="#92400e"/>
+  </g>
+  <rect x="490" y="236" width="230" height="96" fill="none" stroke="#475569" stroke-dasharray="5 4"/>
+  <text x="605" y="230" text-anchor="middle" font-weight="bold" fill="#334155">câble Ethernet cat5 (≈ 0,6 m) le long du bras</text>
+
+  <!-- PLAQUE -->
+  <rect x="590" y="470" width="70" height="90" rx="3" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <g stroke="#0369a1"><line x1="600" y1="485" x2="650" y2="485"/><line x1="600" y1="500" x2="650" y2="500"/><line x1="600" y1="515" x2="650" y2="515"/><line x1="600" y1="530" x2="650" y2="530"/><line x1="600" y1="545" x2="650" y2="545"/></g>
+  <text x="625" y="580" text-anchor="middle" font-weight="bold" fill="#0369a1">plaque FC-37</text>
+  <text x="625" y="595" text-anchor="middle" font-size="10" fill="#555">sur le support 07, 30°</text>
+  <text x="625" y="612" text-anchor="middle" font-size="10" fill="#555">(paire marron → LM393)</text>
+
+  <!-- ABRI -->
+  <rect x="760" y="75" width="315" height="560" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="775" y="98" font-size="14" font-weight="bold" fill="#334155">ABRI À LAMELLES (blanc)</text>
+  <rect x="762" y="236" width="70" height="80" rx="4" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <text x="797" y="258" text-anchor="middle" font-weight="bold" font-size="11">jonction</text>
+  <text x="797" y="274" text-anchor="middle" font-size="10">3V3 → ×3</text>
+  <text x="797" y="288" text-anchor="middle" font-size="10">GND → ×2</text>
+  <text x="797" y="304" text-anchor="middle" font-size="9" fill="#555">Wago 221</text>
+  <g stroke="#64748b" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M832,250 L880,250 L880,150 L930,150"/>
+    <path d="M832,276 L930,276"/>
+    <path d="M832,302 L880,302 L880,440 L930,440"/>
+  </g>
+  <!-- LDR -->
+  <rect x="930" y="115" width="135" height="80" rx="6" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+  <text x="997" y="134" text-anchor="middle" font-weight="bold" fill="#854d0e">LDR (chapeau 01)</text>
+  <text x="940" y="153" font-size="11">patte 1 ← 3V3</text>
+  <text x="940" y="169" font-size="11">patte 2 ← <tspan fill="#2563eb" font-weight="bold">bleu</tspan></text>
+  <text x="940" y="186" font-size="10" fill="#555">sens indifférent</text>
+  <!-- DHT -->
+  <rect x="930" y="225" width="135" height="105" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="997" y="244" text-anchor="middle" font-weight="bold" fill="#15803d">DHT22 (face +Y)</text>
+  <text x="940" y="263" font-size="11">VCC ← 3V3</text>
+  <text x="940" y="279" font-size="11">DATA ← <tspan fill="#60a5fa" font-weight="bold">bleu-blanc</tspan></text>
+  <text x="940" y="295" font-size="11">GND ← GND</text>
+  <text x="940" y="316" font-size="10" fill="#555">nu 4 broches : la 3e libre</text>
+  <!-- BMP -->
+  <rect x="930" y="395" width="135" height="120" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="997" y="414" text-anchor="middle" font-weight="bold" fill="#6d28d9">BMP280 (face −Y)</text>
+  <text x="940" y="433" font-size="11">VCC ← 3V3</text>
+  <text x="940" y="449" font-size="11">GND ← GND</text>
+  <text x="940" y="465" font-size="11">SCL ← <tspan fill="#16a34a" font-weight="bold">vert</tspan></text>
+  <text x="940" y="481" font-size="11">SDA ← <tspan fill="#22c55e" font-weight="bold">vert-blanc</tspan></text>
+  <text x="940" y="501" font-size="10" fill="#555">SDO à GND → adresse 0x76</text>
+  <text x="775" y="560" font-size="11" fill="#555">Le câble entre par le dessous de la base 03,</text>
+  <text x="775" y="576" font-size="11" fill="#555">monte dans la chambre et se tient par des colliers</text>
+  <text x="775" y="592" font-size="11" fill="#555">dans les fentes du support 04.</text>
+  <text x="775" y="616" font-size="11" fill="#b91c1c" font-weight="bold">Tout en 3,3 V : jamais de 5 V sur les capteurs</text>
+
+  <!-- LEGENDE -->
+  <rect x="25" y="650" width="1050" height="125" rx="8" fill="#fafafa" stroke="#d4d4d4"/>
+  <text x="40" y="672" font-size="13" font-weight="bold">Couleur du fil Ethernet → signal (même couleur aux deux bouts)</text>
+  <g font-size="12">
+    <rect x="40" y="686" width="24" height="9" fill="#fdba74"/><text x="72" y="695">orange-blanc → 3V3 (J2.1)</text>
+    <rect x="300" y="686" width="24" height="9" fill="#f97316"/><text x="332" y="695">orange → GND (J2.2)</text>
+    <rect x="560" y="686" width="24" height="9" fill="#86efac"/><text x="592" y="695">vert-blanc → SDA (J2.3)</text>
+    <rect x="820" y="686" width="24" height="9" fill="#16a34a"/><text x="852" y="695">vert → SCL (J2.4)</text>
+    <rect x="40" y="710" width="24" height="9" fill="#93c5fd"/><text x="72" y="719">bleu-blanc → DHT DATA (J3.2)</text>
+    <rect x="300" y="710" width="24" height="9" fill="#2563eb"/><text x="332" y="719">bleu → LDR (J5.2)</text>
+    <rect x="560" y="710" width="24" height="9" fill="#d6b28a"/><text x="592" y="719">marron-blanc → plaque, borne 1</text>
+    <rect x="820" y="710" width="24" height="9" fill="#92400e"/><text x="852" y="719">marron → plaque, borne 2</text>
+  </g>
+  <text x="40" y="745" font-size="11" fill="#555">J3.1, J3.3 et J5.1 restent vides côté PCB : le 3V3 et le GND arrivent par J2 et sont partagés dans l'abri par la jonction.</text>
+  <text x="40" y="762" font-size="11" fill="#555">La paire marron ne va pas sur le PCB : elle relie la plaque FC-37 aux 2 broches d'entrée du module LM393 (dans le boîtier).</text>
+</svg>

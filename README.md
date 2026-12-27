@@ -3,6 +3,21 @@
 Projet IoT, sujet 15 : *Station météo locale et prévision à court terme* (binôme Aya et Kaoutar).
 Ce dépôt contient **ma moitié du projet** : boîtier 3D, firmware ESP32 et modèle de prévision. Le serveur, le PCB et la classification sont dans le dépôt d'Aya : [Aya04LA/station-meteo-aya](https://github.com/Aya04LA/station-meteo-aya).
 
+## 👥 Un projet commun : Kaoutar et Aya
+
+Ce projet est réalisé **à deux** par **Kaoutar** et **Aya** (ISMAGI, CI3 IA, encadrant : Pr Moussa Abdillah). La station complète a besoin **des deux dépôts** :
+
+| Dépôt | Autrice | Contenu |
+|---|---|---|
+| [**K40ut4r/station-meteo-kaoutar**](https://github.com/K40ut4r/station-meteo-kaoutar) | Kaoutar ([@K40ut4r](https://github.com/K40ut4r)) | boîtier 3D, firmware ESP32 (C++), prévision T/P à 1-3 h, page « Prévisions IA » |
+| [**Aya04LA/station-meteo-aya**](https://github.com/Aya04LA/station-meteo-aya) | Aya ([@Aya04LA](https://github.com/Aya04LA)) | PCB, serveur Raspberry Pi 5, collecte MQTT, Open-Meteo, IA pluie et biais, dashboard |
+
+Fichiers communs, identiques dans les deux dépôts :
+- 🛠️ **[GUIDE_MONTAGE.md](GUIDE_MONTAGE.md)** : architecture (où placer chaque appareil), câblage, montage, collecte des données, puis ordre d'exécution des codes jusqu'aux résultats.
+- 🔌 **[CONTRAT_INTERFACE.md](CONTRAT_INTERFACE.md)** : brochage, topics MQTT, format JSON et CSV.
+
+![Architecture du site](docs/montage/01_architecture_site.svg)
+
 **Langages et matériel :** C++ sur l'ESP32 (PlatformIO, framework Arduino) ; Python 3 sur le **Raspberry Pi 5** (broker Mosquitto, apprentissage et inférence en local : Edge AI).
 
 | Dossier | Contenu |
@@ -13,6 +28,7 @@ Ce dépôt contient **ma moitié du projet** : boîtier 3D, firmware ESP32 et mo
 | `ia-prevision/` | Prévision de la T et de la P à 1-3 h en **Python** (scikit-learn, entraînée sur le Raspberry Pi 5, modèle `.pkl`) |
 | `dashboard/` | Page Streamlit « Prévisions IA » (Python, sur le Raspberry Pi 5) |
 | `rapport/` | Mes sections du rapport |
+| `docs/montage/` | Schémas du guide de montage (site, capteurs, câblage, flux des données) |
 
 - Tâches et planning : [TACHES.md](TACHES.md) (46 h)
 - Format JSON, topics MQTT, brochage : [CONTRAT_INTERFACE.md](CONTRAT_INTERFACE.md) (commun aux deux dépôts)
