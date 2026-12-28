@@ -8,7 +8,7 @@ Ce guide est **identique dans les deux dépôts**. Il suit l'ordre réel du trav
 |---|---|
 | Brochage, topics MQTT, format JSON | [CONTRAT_INTERFACE.md](CONTRAT_INTERFACE.md) |
 | Cotes et pièces du boîtier 3D | [cad/FICHE_TECHNIQUE.md](https://github.com/K40ut4r/station-meteo-kaoutar/blob/main/cad/FICHE_TECHNIQUE.md) (dépôt de Kaoutar) |
-| Schéma électrique du PCB | [pcb/SCHEMA.md](https://github.com/Aya04LA/station-meteo-aya/blob/main/pcb/SCHEMA.md) (dépôt d'Aya) |
+| Schéma électrique et PCB routé (Gerber, KiCad) | [pcb/SCHEMA.md](https://github.com/Aya04LA/station-meteo-aya/blob/main/pcb/SCHEMA.md) et [pcb/](https://github.com/Aya04LA/station-meteo-aya/tree/main/pcb) (dépôt d'Aya) |
 
 ---
 
@@ -148,7 +148,7 @@ Le module **LM393** reste dans le boîtier : il est relié à J4 par 4 fils Dupo
 3. Imprimez le reste en **PETG blanc** (réglages dans la fiche technique, 35 à 45 h au total).
 
 ### B2. Aya : PCB ou plaque à pastilles
-1. Dessinez le PCB dans KiCad ou EasyEDA d'après `pcb/SCHEMA.md`. Si la commande n'arrive pas à temps, soudez sur une **plaque à pastilles** de 60 × 80 mm.
+1. Le PCB est déjà routé et vérifié. Mesurez l'écart entre les 2 rangées de broches de l'ESP32 (25,4 mm attendu), puis envoyez `pcb/fabrication/station_meteo_gerbers.zip` au fabricant (JLCPCB, PCBWay…) **au plus tard à J3**. Détails dans `pcb/SCHEMA.md` §4. Si la commande n'arrive pas à temps, soudez sur une **plaque à pastilles** de 60 × 80 mm.
 2. **Avant de mettre l'ESP32**, au multimètre : aucun court-circuit 3V3/GND ni VIN/GND.
 3. ESP32 en place : refaites les tests A2 et A3 avec le PCB **à la place de la breadboard**.
 
